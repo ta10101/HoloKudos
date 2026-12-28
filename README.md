@@ -7,11 +7,11 @@ No server. No database. No admin who can delete it. Your reputation is yours.
 
 ---
 
-![HoloKudos — Give Kudos](screenshots/app-form.png)
+> **Status: old prototype.** The browser demo works. The real hApp was written for Holochain 0.4.0-rc.4 and **cannot be built with the scripts at the moment**, because the Holochain downloads in `setup.sh` and `build.sh` no longer exist. It needs an upgrade to a current Holochain version.
 
-![HoloKudos — Live DHT Feed](screenshots/app-feed.png)
+## Try the demo
 
----
+Download or clone the repo and open `index.html` in any browser. It uses sample data and needs no installation.
 
 ## How it works
 
@@ -23,42 +23,18 @@ No server. No database. No admin who can delete it. Your reputation is yours.
 ## Structure
 
 ```
-happ/          Rust zomes (integrity + coordinator), DNA + hApp manifests
-desktop/       Tauri desktop wrapper — embeds the Holochain conductor
-demo/          Interactive browser demo (no conductor required)
+index.html     Browser demo with sample data (no conductor required)
+happ/          Rust zomes (integrity + coordinator), manifests, UI and scripts
+desktop/       Tauri desktop wrapper
 ```
 
-## Run the demo
+## Build the real hApp (not working yet)
 
-Open `demo/index.html` in any browser — no installation needed.
+The scripts are kept as a starting point for an upgrade. They need Rust, Node.js, and Linux, macOS or WSL2.
 
-## Build & run the real hApp
-
-Requires: Rust, Node.js, WSL2 (Windows) or Linux/macOS.
-
-```bash
-# 1. Install Holochain toolchain (once)
-cd happ && ./setup.sh
-
-# 2. Compile zomes, pack DNA + hApp, build Tauri installer
-cd ../desktop && ./build.sh
-
-# Output: desktop/src-tauri/target/release/bundle/
-#   → HoloKudos_1.0.0_x64-setup.exe  (Windows)
-#   → holokudos_1.0.0_amd64.deb      (Linux)
-```
-
-## Run locally (no installer)
-
-```bash
-cd happ
-./setup.sh          # first time only
-./build.sh          # compile + pack
-./run.sh            # single agent
-./run_multi.sh      # two agents — real P2P on localhost
-```
-
-Then open `happ/ui/index.html?port=<APP_PORT>` (port printed in terminal).
+- `happ/setup.sh` installs the Holochain tools, `happ/build.sh` compiles and packs the hApp
+- `happ/run.sh` starts one agent, `happ/run_multi.sh` starts two
+- `desktop/build.sh` builds the desktop installer
 
 ## Categories
 
@@ -77,4 +53,4 @@ Then open `happ/ui/index.html?port=<APP_PORT>` (port printed in terminal).
 
 ## License
 
-MIT
+[MIT](LICENSE)
