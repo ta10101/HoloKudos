@@ -13,6 +13,8 @@ No server. No database. No admin who can delete it. Your reputation is yours.
 
 Download or clone the repo and open `index.html` in any browser. It uses sample data and needs no installation.
 
+![The browser demo with sample kudos, recipients and network](docs/screenshots/demo.jpg)
+
 ## How it works
 
 - **Agent identity** — each user has a cryptographic keypair. Kudos are signed by the giver's private key, so authorship is unforgeable.
